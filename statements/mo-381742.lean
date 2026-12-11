@@ -12,6 +12,13 @@ moment. In angular-frequency units the second moment is the kinetic energy.
 For the latter we work on actual smooth, compactly supported real trial states
 in three-dimensional physical space. Unboundedness already on this subclass
 precludes a finite ground energy in the larger variational problem.
+
+On the positive side, every positive-definite function `V` (Bochner's sense:
+every finite Gram form `∑ᵢ ∑ⱼ cᵢ c̄ⱼ V(xᵢ - xⱼ)` is real and nonnegative)
+satisfies `V z ≤ V 0`, so its mass-one Hartree energy is bounded below by
+`-V 0`. The constant kernel is positive definite in this sense and attains
+the bound only in the limit, so the bound is sharp and the loss of a lower
+bound needs a singular kernel such as `δ₀`.
 -/
 
 namespace OMA.S_mo_381742
@@ -42,6 +49,17 @@ def finiteTrial (f : Space → ℝ) : Prop :=
 
 noncomputable def constantEnergy (w : Space → ℝ) := (∫ p, ‖p‖ ^ 2 * w p) - 1
 
+/-- Bochner positive definiteness of a real kernel: every finite Gram form
+`∑ᵢ ∑ⱼ cᵢ c̄ⱼ V(xᵢ - xⱼ)` with complex coefficients is real and nonnegative. -/
+def PositiveDefinite (V : Space → ℝ) : Prop :=
+  ∀ (n : ℕ) (x : Fin n → Space) (c : Fin n → ℂ),
+    (∑ i, ∑ j, c i * star (c j) * (V (x i - x j) : ℂ)).im = 0 ∧
+    0 ≤ (∑ i, ∑ j, c i * star (c j) * (V (x i - x j) : ℂ)).re
+
+/-- The Hartree interaction `∫∫ f(x)² V(x - y) f(y)² dx dy`. -/
+noncomputable def hartree (V : Space → ℝ) (f : Space → ℝ) :=
+  ∫ x, ∫ y, f x ^ 2 * V (x - y) * f y ^ 2
+
 theorem main :
     (∀ f : Space → ℝ, contact f = quartic f ∧
       (∫ x, ∫ y, f x ^ 2 * f y ^ 2) = mass f ^ 2) ∧
@@ -56,7 +74,10 @@ theorem main :
     (∀ ψ : Space → ℂ, (∫ z, (∫ x, (ψ x * star (ψ (x-z))).re) ∂(Measure.dirac (0 : Space))) =
       ∫ x, ‖ψ x‖ ^ 2) ∧
     (∀ (n : ℕ) (c : Fin n → ℂ),
-      (∑ i, ∑ j, c i * star (c j)).re = ‖∑ i, c i‖ ^ 2) := by
+      (∑ i, ∑ j, c i * star (c j)).re = ‖∑ i, c i‖ ^ 2) ∧
+    (PositiveDefinite (fun _ => 1) ∧
+      ∀ V : Space → ℝ, PositiveDefinite V → ∀ f : Space → ℝ,
+        Integrable (fun x => f x ^ 2) → mass f = 1 → -V 0 ≤ kinetic f - hartree V f) := by
   sorry
 
 end OMA.S_mo_381742

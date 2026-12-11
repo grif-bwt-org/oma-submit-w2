@@ -97,6 +97,58 @@ private lemma constant_positive_form (n : ℕ) (c : Fin n → ℂ) :
   simp only [← Finset.mul_sum, ← Finset.sum_mul, ← star_sum]
   simp only [Complex.star_def, Complex.mul_conj', ← Complex.ofReal_pow, Complex.ofReal_re]
 
+private lemma posdef_le {V : Space → ℝ} (hV : PositiveDefinite V) (z : Space) : V z ≤ V 0 := by
+  have h1 := (hV 2 ![0, z] ![1, -1]).2
+  have h2 := (hV 2 ![0, z] ![1, Complex.I]).1
+  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, sub_self, zero_sub,
+    sub_zero] at h1 h2
+  simp at h1 h2
+  linarith
+
+private lemma posdef_zero_nonneg {V : Space → ℝ} (hV : PositiveDefinite V) : 0 ≤ V 0 := by
+  have h := (hV 1 ![0] ![1]).2
+  simpa using h
+
+private lemma const_posdef : PositiveDefinite (fun _ => 1) := by
+  intro n x c
+  simp only [Complex.ofReal_one, mul_one, ← Finset.mul_sum, ← Finset.sum_mul, ← star_sum]
+  simp only [Complex.star_def, Complex.mul_conj', ← Complex.ofReal_pow, Complex.ofReal_re,
+    Complex.ofReal_im]
+  exact ⟨trivial, by positivity⟩
+
+/-- `∫ g ≤ ∫ h` when `g ≤ h` pointwise and `h` is integrable with nonnegative integral:
+a non-integrable `g` has Bochner integral `0`. -/
+private lemma integral_le_of_pointwise {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {g h : α → ℝ} (hle : ∀ a, g a ≤ h a) (hh : Integrable h μ) (h0 : 0 ≤ ∫ a, h a ∂μ) :
+    ∫ a, g a ∂μ ≤ ∫ a, h a ∂μ := by
+  by_cases hg : Integrable g μ
+  · exact integral_mono hg hh hle
+  · rw [integral_undef hg]; exact h0
+
+private lemma energy_lower_bound (V : Space → ℝ) (hV : PositiveDefinite V) (f : Space → ℝ)
+    (hf : Integrable (fun x => f x ^ 2)) (hm : mass f = 1) :
+    -V 0 ≤ kinetic f - hartree V f := by
+  have hV0 := posdef_zero_nonneg hV
+  have hk : 0 ≤ kinetic f := integral_nonneg fun _ => by positivity
+  have hmass : (∫ y, f y ^ 2) = 1 := hm
+  have inner (x : Space) :
+      (∫ y, f x ^ 2 * V (x - y) * f y ^ 2) ≤ f x ^ 2 * V 0 := by
+    have hint : Integrable (fun y => f x ^ 2 * V 0 * f y ^ 2) := hf.const_mul _
+    have hval : (∫ y, f x ^ 2 * V 0 * f y ^ 2) = f x ^ 2 * V 0 := by
+      rw [integral_const_mul, hmass, mul_one]
+    rw [← hval]
+    refine integral_le_of_pointwise (fun y => ?_) hint (by rw [hval]; positivity)
+    have h1 : 0 ≤ f x ^ 2 := by positivity
+    have h2 : 0 ≤ f y ^ 2 := by positivity
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (posdef_le hV (x - y)) h1) h2
+  have outer : hartree V f ≤ V 0 := by
+    have hint : Integrable (fun x => f x ^ 2 * V 0) := hf.mul_const _
+    have hval : (∫ x, f x ^ 2 * V 0) = V 0 := by
+      rw [integral_mul_const, hmass, one_mul]
+    rw [← hval]
+    exact integral_le_of_pointwise inner hint (by rw [hval]; exact hV0)
+  linarith
+
 private lemma collapse (K Q : ℝ) (hQ : 0 < Q) :
     Tendsto (fun t : ℝ => t^4*K-t^6*Q) atTop atBot := by
   apply tendsto_atBot.mpr
@@ -160,7 +212,8 @@ end OMA.P_mo_381742
 
 open OMA.S_mo_381742 OMA.P_mo_381742 Filter in
 theorem OMA.solution : type_of% @OMA.S_mo_381742.main := by
-  refine ⟨fun f => ⟨contact_eq f,constant_eq f⟩,scaling,?_,⟨?_,fun _ => positive_moment⟩,delta_positive_form,constant_positive_form⟩
+  refine ⟨fun f => ⟨contact_eq f,constant_eq f⟩,scaling,?_,⟨?_,fun _ => positive_moment⟩,delta_positive_form,constant_positive_form,
+    ⟨const_posdef, energy_lower_bound⟩⟩
   · obtain ⟨f,hf,hs,hm,hq⟩ := bump_exists
     refine ⟨f,hf,hs,hm,fun t ht => ⟨smooth_dilate f hf t, compact_dilate f hs ht, smooth_finite _ (smooth_dilate f hf t) (compact_dilate f hs ht)⟩,?_⟩
     apply (collapse (kinetic f) (quartic f) hq).congr'
