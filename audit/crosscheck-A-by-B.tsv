@@ -1,0 +1,34 @@
+id	B_view	evidence
+mo-102935	OK	pr_url is batch anchor #172986#proofs/mo-102935.lean (not a 404)
+mo-186301	DOUBTFUL	no successful check-proof run on credited PR #99789 head (check=None); merged 2026-12-01T12:21:55Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+mo-212368	DOUBTFUL	no successful check-proof run on credited PR #111337 head (check=None); merged 2026-12-02T06:58:00Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+mo-261481	DOUBTFUL	no successful check-proof run on credited PR #109298 head (check=None); merged 2026-12-01T23:56:22Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+mo-326021	DOUBTFUL	no successful check-proof run on credited PR #58547 head (check=failure); merged 2026-11-29T05:44:48Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+mo-445285	DOUBTFUL	no successful check-proof run on credited PR #32916 head (check=None); merged 2026-11-28T17:43:32Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+mo-472052	DOUBTFUL	credited PR #18345 returns HTTP 404 (credited handle PrimordialAA; account appears deleted/hidden), merge/CI/credit unverifiable
+mse-2922967	DOUBTFUL	no successful check-proof run on credited PR #23130 head (check=cancelled); merged 2026-11-28T18:16:52Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a001764	DOUBTFUL	credited PR #18871 returns HTTP 404 (credited handle PrimordialAA; account appears deleted/hidden), merge/CI/credit unverifiable
+oeis-a023554	DOUBTFUL	no successful check-proof run on credited PR #23519 head (check=cancelled); merged 2026-11-28T11:03:19Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a026975	DOUBTFUL	no successful check-proof run on credited PR #23531 head (check=cancelled); merged 2026-11-28T11:03:30Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a027117	DOUBTFUL	no successful check-proof run on credited PR #23544 head (check=cancelled); merged 2026-11-28T11:03:47Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a041042	DOUBTFUL	no successful check-proof run on credited PR #22794 head (check=cancelled); merged 2026-11-28T11:50:07Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a083020	DOUBTFUL	credited PR #21369 returns HTTP 404 (credited handle PrimordialAA; account appears deleted/hidden), merge/CI/credit unverifiable
+oeis-a100833	DOUBTFUL	no successful check-proof run on credited PR #22915 head (check=cancelled); merged 2026-11-28T11:50:08Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a119652	DOUBTFUL	no successful check-proof run on credited PR #16652 head (check=failure); merged 2026-11-28T15:28:57Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a129695	DOUBTFUL	no successful check-proof run on credited PR #23214 head (check=cancelled); merged 2026-11-28T11:50:08Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a162024	DOUBTFUL	no successful check-proof run on credited PR #16694 head (check=failure); merged 2026-11-28T14:01:47Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a164010	DOUBTFUL	no successful check-proof run on credited PR #9948 head (check=failure); merged 2026-11-28T12:25:52Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a165372	DOUBTFUL	no successful check-proof run on credited PR #16697 head (check=failure); merged 2026-11-28T15:05:28Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a180486	DOUBTFUL	no successful check-proof run on credited PR #16647 head (check=failure); merged 2026-11-28T13:19:05Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a184130	DOUBTFUL	no successful check-proof run on credited PR #16698 head (check=failure); merged 2026-11-28T14:53:59Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a187157	DOUBTFUL	no successful check-proof run on credited PR #23221 head (check=cancelled); merged 2026-11-28T11:00:03Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a190154	DOUBTFUL	no successful check-proof run on credited PR #23534 head (check=cancelled); merged 2026-11-28T11:03:34Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a190163	DOUBTFUL	no successful check-proof run on credited PR #23572 head (check=cancelled); merged 2026-11-28T11:05:43Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a201044	DOUBTFUL	no successful check-proof run on credited PR #21247 head (check=failure); merged 2026-11-28T11:48:49Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a207065	DOUBTFUL	no successful check-proof run on credited PR #22156 head (check=cancelled); merged 2026-11-28T11:48:49Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a207167	DOUBTFUL	no successful check-proof run on credited PR #22000 head (check=cancelled); merged 2026-11-28T11:48:50Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a207303	DOUBTFUL	no successful check-proof run on credited PR #21800 head (check=cancelled); merged 2026-11-28T11:48:50Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a208139	DOUBTFUL	no successful check-proof run on credited PR #16651 head (check=failure); merged 2026-11-28T13:50:51Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a210627	DOUBTFUL	no successful check-proof run on credited PR #23520 head (check=cancelled); merged 2026-11-28T11:03:34Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+oeis-a211438	DOUBTFUL	no successful check-proof run on credited PR #14136 head (check=failure); merged 2026-11-28T15:00:32Z by github-actions[bot]; same pattern as 40 entries in B; recommend audit-solved re-check
+ALL(1546 A entries)	INFO	B hygiene scan of all 1546 A proofs clean: no sorry/admit/axiom/native_decide/extern/implemented_by/macro/elab, all use type_of%
